@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generación de PDF de cargo &mdash; LoggiApp Integration Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../../assets/images/LoggiApp---ICON.png">
+    <link rel="stylesheet" href="../../assets/styles/client.css">
+    <link rel="stylesheet" href="../../assets/styles/docflow.css">
+    <script>
+        try {
+            if (localStorage.getItem('loggiapp-client-theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) {}
+    </script>
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="scroll-progress">
+        <div class="scroll-progress-bar" id="progressBar"></div>
+    </div>
+
+    <header class="header">
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+            <span class="material-icons-round">menu</span>
+        </button>
+        <a href="../../" class="header-brand">
+            <div class="header-logo">
+                <img src="../../assets/images/LoggiApp---ICON.png" alt="LoggiApp" style="width:28px;height:28px;object-fit:contain;">
+            </div>
+            <div class="header-title">
+                Loggi<span>App</span>
+                <span class="header-badge">Docs</span>
+            </div>
+        </a>
+        <div class="header-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                <span class="material-icons-round" id="themeIcon">dark_mode</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+        
+    <a class="back-link" href="../../">
+        <span class="material-icons-round">arrow_back</span> Todas las funcionalidades
+    </a>
+    
+    <div class="sidebar-label">Uso</div>
+    <ul class="sidebar-nav">
+        
+        <li>
+            <a href="#resumen"><span class="material-icons-round">list_alt</span> Resumen</a>
+            
+        </li>
+        
+        <li>
+            <a href="#empezar-rapido"><span class="material-icons-round">rocket_launch</span> Empezar rápido</a>
+            
+        </li>
+        
+        <li>
+            <a href="#endpoints"><span class="material-icons-round">api</span> Endpoints</a>
+            
+            <ul class="sidebar-sub">
+                
+                <li><a href="#ep-get-createpdf-generar-pdf-de-un-cargo"><span class="method sm m-get">GET</span><span class="sub-label">Generar PDF de un cargo</span></a></li>
+                
+            </ul>
+            
+        </li>
+        
+        <li>
+            <a href="#respuestas-comunes"><span class="material-icons-round">reply_all</span> Respuestas comunes</a>
+            
+        </li>
+        
+    </ul>
+    
+    <div class="sidebar-label">Funcionamiento</div>
+    <ul class="sidebar-nav">
+        
+        <li>
+            <a href="#como-funciona"><span class="material-icons-round">account_tree</span> Cómo funciona</a>
+            
+        </li>
+        
+        <li>
+            <a href="#advertencias"><span class="material-icons-round">warning</span> Advertencias</a>
+            
+        </li>
+        
+        <li>
+            <a href="#fuentes-de-datos"><span class="material-icons-round">storage</span> Fuentes de datos</a>
+            
+        </li>
+        
+        <li>
+            <a href="#configuracion"><span class="material-icons-round">tune</span> Configuración</a>
+            
+        </li>
+        
+    </ul>
+    
+    <div class="sidebar-label">Referencia</div>
+    <ul class="sidebar-nav">
+        
+        <li>
+            <a href="#glosario"><span class="material-icons-round">menu_book</span> Glosario</a>
+            
+        </li>
+        
+    </ul>
+    
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">Documentación</div>
+    <ul class="sidebar-nav">
+        
+        <li><a class="doc-link" href="../consulta-cargo/"><span class="material-icons-round">manage_search</span> Consulta de cargo</a></li>
+        
+        <li><a class="doc-link" href="../consulta-tercero/"><span class="material-icons-round">manage_search</span> Consulta de terceros</a></li>
+        
+        <li><a class="doc-link current" href="./"><span class="material-icons-round">description</span> Generación de PDF de cargo</a></li>
+        
+        <li><a class="doc-link" href="../gestion-centro-costo/"><span class="material-icons-round">edit_note</span> Gestión de centros de costo</a></li>
+        
+        <li><a class="doc-link" href="../listado-cargo/"><span class="material-icons-round">manage_search</span> Listado de cargos</a></li>
+        
+    </ul>
+    
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-version">
+        <small>Versión del documento</small><br>
+        <span class="ver">v1.0.0 &mdash; 2026-12-02</span>
+    </div>
+    
+
+    </aside>
+
+    <main class="main">
+        
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <span class="material-icons-round" style="font-size:14px">description</span>
+                Documentación técnica &middot; Procesamiento
+            </div>
+            <h1>Generación de PDF de cargo</h1>
+            <p>Genera un documento PDF de un cargo (flete) según el tipo pedido en pdfType: remesa, manifiesto de carga, orden de cargue del vehículo, cuenta de cobro del conductor, contrato o plan de ruta. Arma el PDF desde HTML con los datos del cargo, su vehículo, conductores, titular, tráiler, remesas y plan de ruta. Para el manifiesto, si el RNDC está habilitado y el cargo tiene autorización, la primera…</p>
+            
+            <div class="meta-chips">
+                <span class="meta-chip"><span class="material-icons-round">category</span> Entidad <code>Cargo</code></span>
+                <span class="meta-chip"><span class="material-icons-round">event</span> Actualizada 2026-12-02</span>
+            </div>
+            
+            <div class="hero-stats">
+                
+                <div class="hero-stat">
+                    <div class="hero-stat-number">1</div>
+                    <div class="hero-stat-label">Funcionalidad</div>
+                </div>
+                
+                <div class="hero-stat">
+                    <div class="hero-stat-number">96%</div>
+                    <div class="hero-stat-label">Confianza</div>
+                </div>
+                
+                <div class="hero-stat">
+                    <div class="hero-stat-number">v1.0.0</div>
+                    <div class="hero-stat-label">Versión</div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    <section class="section" id="resumen"><div class="section-header"><div class="section-icon "><span class="material-icons-round">list_alt</span></div><h2 class="section-title">Resumen</h2></div><div class="data-section"><div class="table-container"><table><thead><tr><th>Funcionalidad</th><th>Qué hace</th><th>Cuándo usarla</th></tr></thead><tbody><tr><td><span class="method m-get">GET</span><code class="route">/createPDF</code></td><td>Devuelve el PDF (<code>application/pdf</code>) del tipo <code>pdfType</code> para el cargo <code>cargoId</code>.</td><td>—</td></tr></tbody></table></div><div class="data-section"><div class="data-section-title"><span class="material-icons-round">block</span>Fuera de alcance</div><div class="feature-list"><div class="feature-item out"><span class="material-icons-round">cancel</span><div class="feature-item-info"><div class="feature-item-name">PDF de guías de envío: viven en <code>GET /Teclogi/services/guide/createPDF</code> (<code>GuideServiceImpl.createPDF</code>).</div></div></div><div class="feature-item out"><span class="material-icons-round">cancel</span><div class="feature-item-info"><div class="feature-item-name">PDF de vehículo (<code>ManagerPDF.createPDFVehicle</code>, invocado desde <code>VehicleBusinessImpl</code>): los tipos <code>vehicleInspection</code> y <code>containerInspection</code> de <code>PDFType</code> no los genera este endpoint.</div></div></div><div class="feature-item out"><span class="material-icons-round">cancel</span><div class="feature-item-info"><div class="feature-item-name">Reportes PDF de varios cargos (<code>createPDFReportsLastReport</code>, <code>createPDFPreInvoiceReport</code>): son otros flujos de <code>CargoBusinessImpl</code>.</div></div></div></div></div></div></section><section class="section" id="empezar-rapido"><div class="section-header"><div class="section-icon green"><span class="material-icons-round">rocket_launch</span></div><h2 class="section-title">Empezar rápido</h2></div><div class="data-section"><div class="conn"><div class="conn-item"><span class="conn-label">Ruta base</span><code>/Teclogi/services/cargo</code></div></div><div class="table-container"><table><thead><tr><th>Header</th><th>Obligatorio</th><th>Ejemplo</th><th>Descripción</th></tr></thead><tbody><tr><td><code>tokenUser</code></td><td><span class="badge yes"><span class="badge-dot"></span>Sí</span></td><td><code>&lt;token&gt;</code></td><td>Token del usuario. Si está ausente, vacío o es <code>NOT_FOUND</code> (sin distinguir mayúsculas), el interceptor responde 401.</td></tr><tr><td><code>companyId</code></td><td><span class="badge yes"><span class="badge-dot"></span>Sí</span></td><td><code>&lt;nit&gt;</code></td><td>NIT de la empresa (tenant). El interceptor solo lo guarda en <code>headersDto.companyId</code> si no está vacío. Este flujo lo usa para elegir la base de datos del tenant, para cargar la empresa en sesión (<code>holder</code>) y para elegir logos y anexos; sin él, la generación falla con 500.</td></tr></tbody></table></div><div class="info-card"><span class="material-icons-round">key</span><div><p><code>RequestFilters</code> (<code>@PreMatching</code>) carga por reflexión la clase configurada en la propiedad <code>com.teclogi.config.web.filter</code>, que es <code>HeadersAppImpl</code>. Ese filtro valida únicamente que <code>tokenUser</code> esté presente, no vacío y distinto de <code>NOT_FOUND</code>; no valida su firma ni su vigencia. Se omite para <code>health</code> y para las rutas <code>legal-documents/{id}/public/pdf</code>.</p></div></div></div></section><section class="section" id="como-funciona"><div class="section-header"><div class="section-icon green"><span class="material-icons-round">account_tree</span></div><h2 class="section-title">Cómo funciona</h2></div><div class="data-section"><article class="service-card" id="flujo-get-createpdf-generar-pdf-de-un-cargo"><h3 class="service-title"><span class="method m-get">GET</span><code class="route">/createPDF</code> — Generar PDF de un cargo</h3><div class="card prose"><p>El endpoint lee el cargo por ID y, si existe, <code>CargoBusinessImpl.createPDF</code> reúne los datos relacionados (vehículo, conductores, titular, tráiler, empresa generadora, plan de ruta, remesas, empresa en sesión y configuración de la transportadora). Luego elige el generador: para <code>manifest</code> usa <code>buildManifestPDF</code>, que intenta anteponer la primera parte oficial del RNDC y cae a la versión local si no está disponible; para los demás tipos llama directo a <code>ManagerPDF.createPDFCargo</code>. Un PDF vacío o nulo se responde como 500.</p></div><h4 class="subsection-title"><span class="material-icons-round">account_tree</span>Generación del PDF de un cargo</h4><div class="diagram"><pre class="mermaid">flowchart TD
+  A["GET /cargo/createPDF"] --&gt; B{"tokenUser válido?"}
+  B -- No --&gt; R401["401 Debe enviar un tokenUser"]
+  B -- Sí --&gt; C["Leer Cargo/{cargoId} del tenant"]
+  C --&gt; D{"Existe el cargo?"}
+  D -- No --&gt; R500["500 sin cuerpo"]
+  D -- Sí --&gt; E{"Cargo tiene licensePlate?"}
+  E -- Sí --&gt; F["Cargar vehículo, conductores, titular, tráiler, empresa generadora, imágenes y plan de ruta"]
+  E -- No --&gt; G
+  F --&gt; G["Cargar remesas, empresa en sesión y config de la transportadora"]
+  G --&gt; H{"pdfType = manifest?"}
+  H -- No --&gt; I["ManagerPDF.createPDFCargo según pdfType"]
+  H -- Sí --&gt; J{"rndc.enabled y manifestAuthorization?"}
+  J -- No --&gt; K["Manifiesto local completo"]
+  J -- Sí --&gt; L["POST al RNDC REST, timeouts 5 s"]
+  L --&gt; M{"PDF del RNDC válido?"}
+  M -- No --&gt; K
+  M -- Sí --&gt; N["PDF RNDC + páginas locales restantes"]
+  I --&gt; O{"PDF no vacío?"}
+  K --&gt; O
+  N --&gt; O
+  O -- Sí --&gt; R200["200 application/pdf"]
+  O -- No --&gt; R500
+  C -. excepción .-&gt; R500
+  F -. excepción .-&gt; R500
+  I -. excepción .-&gt; R500</pre></div><h4 class="subsection-title"><span class="material-icons-round">format_list_numbered</span>Paso a paso</h4><div class="timeline"><div class="timeline-item"><div class="timeline-dot"><span class="step-num">1</span></div><div class="timeline-content"><div class="step-component"><code>HeadersAppImpl (vía RequestFilters)</code></div><div class="timeline-desc">El interceptor valida <code>tokenUser</code> (ausente, vacío o <code>NOT_FOUND</code> → 401) y guarda <code>companyId</code> en <code>headersDto</code> si no está vacío.</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">2</span></div><div class="timeline-content"><div class="step-component"><code>CargoBusinessImpl.getCargoById → CargoDaoImpl.getCargo</code></div><div class="timeline-desc">Lee el cargo por ID en la colección <code>Cargo</code> de la base del tenant. Si no existe, no genera nada y responde 500.</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">3</span></div><div class="timeline-content"><div class="step-component"><code>CargoBusinessImpl.createPDF → VehicleDaoImpl.getVehicle, UserDaoImpl.getUserByDocument</code></div><div class="timeline-desc">Si el cargo tiene <code>licensePlate</code>: lee el vehículo por placa y el conductor (<code>driver</code>) por documento; si hay <code>secondDriver</code>, también lo lee. Si no tiene placa, salta los pasos 4 a 7 y el plan de ruta del paso 8.</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">4</span></div><div class="timeline-content"><div class="step-component"><code>CargoBusinessImpl.createPDF → UserDaoImpl.getUserByDocument</code></div><div class="timeline-desc">Si se encontró el vehículo, resuelve el titular del manifiesto en este orden: <code>cargo.administrator</code>, <code>cargo.owner</code>, administrador del vehículo (si <code>hasAdministrator</code> y hay administrador) o propietario del vehículo; y lo lee como usuario.</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">5</span></div><div class="timeline-content"><div class="step-component"><code>CargoBusinessImpl.createPDF → VehicleDaoImpl.getTrailerById, CompanyDaoImpl.getCompany</code></div><div class="timeline-desc">Resuelve el tráiler (<code>cargo.trailerId</code> o, si está vacío, <code>vehicle.trailerId</code>) y lo lee; si <code>cargo.idCompany</code> no está vacío, lee la empresa generadora de la carga.</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">6</span></div><div class="timeline-content"><div class="step-component"><code>CargoBusinessImpl.convertBytesToBase64 → CargoBusinessImpl.getFileFromStorage</code></div><div class="timeline-desc">Descarga del Storage del tenant la foto frontal del vehículo y la foto de perfil del conductor y las convierte a base64; un fallo en la descarga se registra y deja la imagen vacía.</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">7</span></div><div class="timeline-content"><div class="step-component"><code>CargoBusinessImpl.createPDF</code></div><div class="timeline-desc">Esos pasos 4 a 6 solo corren si el vehículo existe; si el conductor no existe pero el vehículo sí, el acceso a su foto lanza excepción y el servicio responde 500.</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">8</span></div><div class="timeline-content"><div class="step-component"><code>CargoBusinessImpl.createPDF → RoutePlansDaoImpl.getRoutePlan, getItineraryAuthPoints, getItineraryControlPoints, getItineraryCriticZones</code></div><div class="timeline-desc">Si el cargo tiene <code>routePlanId</code> e <code>itineraryId</code>, lee el plan de ruta, toma el itinerario con ese ID y le carga paradas autorizadas, puntos de control y zonas críticas.</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">9</span></div><div class="timeline-content"><div class="step-component"><code>CargoBusinessImpl.getConsignmentsAdditionalFields → CargoDaoImpl.getConsignments, CargoDaoImpl.getResponseRndcCargo</code></div><div class="timeline-desc">Arma las remesas del cargo: primero toma los IDs de remesa declarados en las direcciones destino; solo si esa lista existe, busca las remesas del cargo en estado <code>Created</code>. Si la búsqueda no devuelve ninguna, busca cada ID declarado en la colección de remesas nacional o urbana, o crea una remesa solo con el ID. Un fallo aquí se registra y se sigue sin remesas.</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">10</span></div><div class="timeline-content"><div class="step-component"><code>CompanyBusinessImpl.companySession, CargoBusinessImpl.resolveTransportConfigForPdf → CompanyDaoImpl.getSaasCompany</code></div><div class="timeline-desc">Carga la empresa en sesión (<code>holder</code>, la del header <code>companyId</code>) y la configuración de la transportadora del cargo (<code>CompanySAAS/{companyId}/Companies/{transportCompanyId}</code>, usando <code>cargo.transportCompany.id</code> o el <code>companyId</code>). Si la configuración no se puede leer, sigue con <code>null</code> (el PDF sale sin datos de póliza).</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">11</span></div><div class="timeline-content"><div class="step-component"><code>CargoBusinessImpl.createPDF</code></div><div class="timeline-desc">Si <code>pdfType</code> es <code>manifest</code> (sin distinguir mayúsculas) va a <code>buildManifestPDF</code>; si no, llama a <code>ManagerPDF.createPDFCargo</code>, que arma las páginas HTML del tipo pedido y las convierte a un solo PDF numerado <code>i de N</code>.</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">12</span></div><div class="timeline-content"><div class="step-component"><code>CargoBusinessImpl.buildManifestPDF → MinistryBusinessImpl.getManifestReportFirstPage → MinistryRestServiceImpl.getManifestReportPdf</code></div><div class="timeline-desc">Solo manifiesto: si <code>rndc.enabled</code> es verdadero y el cargo tiene <code>manifestAuthorization</code>, pide al RNDC el reporte del manifiesto (POST JSON a <code>ministery.rest</code>, con las credenciales RNDC de la transportadora y timeouts de 5000 ms). Si llega un PDF legible, genera localmente solo las páginas restantes (sin las del manifiesto ni la de tiempos logísticos), continúa la numeración después de las páginas del RNDC y concatena; si las páginas locales salen vacías, devuelve solo el PDF del RNDC.</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">13</span></div><div class="timeline-content"><div class="step-component"><code>CargoBusinessImpl.buildManifestPDF → ManagerPDF.createPDFCargo</code></div><div class="timeline-desc">Solo manifiesto: si el RNDC está deshabilitado, el cargo no tiene <code>manifestAuthorization</code> o la llamada falla, tarda o devuelve algo ilegible, genera el manifiesto local completo. Un fallo de esta generación sí se propaga (500).</div></div></div><div class="timeline-item"><div class="timeline-dot"><span class="step-num">14</span></div><div class="timeline-content"><div class="step-component"><code>CargoServiceImpl.createPDF</code></div><div class="timeline-desc">Si el resultado no es nulo ni vacío responde 200 con los bytes y <code>Content-Type: application/pdf</code>; si no, o si hubo cualquier excepción, responde 500 sin cuerpo.</div></div></div></div></article><div class="data-section"><div class="data-section-title"><span class="material-icons-round">gavel</span>Reglas a respetar</div><div class="feature-list"><div class="feature-item "><span class="material-icons-round">rule</span><div class="feature-item-info"><div class="feature-item-name">Bases de datos por tipo de dato</div><div class="feature-item-desc"><code>Cargo</code>, <code>Company</code>, <code>RoutePlans</code>, <code>Itinerary</code> y las remesas se leen de la base del tenant (<code>companyId</code>). <code>Vehicle</code>, <code>User</code>, <code>Trailer</code> y <code>CompanySAAS</code> se leen de la base compartida <code>loggiapp</code> (<code>ConfigDataBase.APP_DATABASE_ID</code>) y luego se enriquecen con datos propios de la empresa.</div></div></div><div class="feature-item "><span class="material-icons-round">rule</span><div class="feature-item-info"><div class="feature-item-name">Póliza que aparece en el documento</div><div class="feature-item-desc">Si la configuración de la transportadora tiene <code>insuranceInformation</code> y <code>policyByCompany</code> es falso → se usa la póliza de la transportadora con el NIT y nombre de <code>holder</code>. Si <code>policyByCompany</code> es verdadero y hay empresa generadora → se usa la póliza de la empresa generadora. En otro caso, el PDF sale sin póliza.</div></div></div><div class="feature-item "><span class="material-icons-round">rule</span><div class="feature-item-info"><div class="feature-item-name">Primera parte del manifiesto desde el RNDC</div><div class="feature-item-desc">Requiere <code>rndc.enabled</code> (por defecto <code>true</code>) y <code>cargo.manifestAuthorization</code> no vacío. Las credenciales RNDC salen de la configuración de la transportadora (<code>cargo.transportCompany.id</code>, o el <code>companyId</code> en sesión si el cargo no tiene transportadora); si esa configuración no tiene credenciales, la llamada falla y se usa el manifiesto local.</div></div></div><div class="feature-item "><span class="material-icons-round">rule</span><div class="feature-item-info"><div class="feature-item-name">Degradación controlada del RNDC</div><div class="feature-item-desc">Cualquier error de la llamada al RNDC (URL <code>ministery.rest</code> sin configurar, status no 2xx, respuesta sin <code>Base64</code>, timeout, PDF con 0 páginas) se registra y el manifiesto se genera localmente; nunca hace fallar el request por sí solo.</div></div></div><div class="feature-item "><span class="material-icons-round">rule</span><div class="feature-item-info"><div class="feature-item-name">Contenido del manifiesto local</div><div class="feature-item-desc">Una página de manifiesto (dos si el cargo tiene más de 4 direcciones destino), una página de tiempos logísticos en A4 horizontal, dos páginas de anexos si la empresa en sesión no es <code>Companies.TECLOGI</code>, y la página del plan de ruta (tamaño carta) si el cargo tiene plan e itinerario. La fecha de expedición es <code>dateLoad</code> en viajes <code>Urbana</code> y <code>expeditionManifest</code> en los demás.</div></div></div><div class="feature-item "><span class="material-icons-round">rule</span><div class="feature-item-info"><div class="feature-item-name">Anexos fijos para la empresa TECLOGI</div><div class="feature-item-desc">Si <code>pdfType</code> es <code>manifest</code> y la empresa en sesión es <code>Companies.TECLOGI</code>, al final se agrega el PDF de anexos con marca de agua (<code>pdfs/LogisticsAnexosManifiesto.pdf</code> si la transportadora del cargo es <code>Companies.TECLOGI_LOGISTICS</code>, si no <code>pdfs/AnexosTeclogi_2.pdf</code>) y luego <code>pdfs/polizaTeclogi.pdf</code>. Un error en este bloque se registra y se devuelve el PDF sin anexos.</div></div></div><div class="feature-item "><span class="material-icons-round">rule</span><div class="feature-item-info"><div class="feature-item-name">Remesas: una por dirección</div><div class="feature-item-desc">Para <code>consignment</code>, se generan dos páginas por cada combinación de dirección de origen y dirección destino que tenga remesas; el ID de remesa es el de la misma posición que la dirección de origen en la lista de la dirección destino (si esa lista es más corta, se conserva el ID de la iteración anterior).</div></div></div></div></div></div></section><section class="section" id="endpoints"><div class="section-header"><div class="section-icon "><span class="material-icons-round">api</span></div><h2 class="section-title">Endpoints</h2></div><div class="data-section"><article class="endpoint-card" id="ep-get-createpdf-generar-pdf-de-un-cargo"><h3 class="endpoint-title"><span class="method m-get">GET</span><code class="route">/createPDF</code> — Generar PDF de un cargo</h3><div class="endpoint-text"><p>Devuelve el PDF (<code>application/pdf</code>) del tipo <code>pdfType</code> para el cargo <code>cargoId</code>.</p></div><div class="impl-row"><span class="material-icons-round">code</span><span>Implementación</span><code>CargoServiceImpl.createPDF</code></div><h4 class="subsection-title">Parámetros</h4><div class="table-container"><table><thead><tr><th>Nombre</th><th>En</th><th>Tipo</th><th>Req.</th><th>Descripción</th></tr></thead><tbody><tr><td><code>cargoId</code></td><td>query</td><td><code>String</code></td><td><span class="badge yes"><span class="badge-dot"></span>Sí</span></td><td>ID del documento del cargo en la colección <code>Cargo</code> del tenant. No tiene validación declarada (<code>@NotNull</code>); si el cargo no existe o el valor falla al consultar, responde 500.</td></tr><tr><td><code>pdfType</code></td><td>query</td><td><code>String</code></td><td><span class="badge yes"><span class="badge-dot"></span>Sí</span></td><td>Tipo de documento, uno de los valores de <code>PDFType</code>. Generan PDF: <code>consignment</code> (remesas), <code>manifest</code> (manifiesto), <code>orderVehicle</code> (orden de cargue), <code>driverInvoice</code> (cuenta de cobro del conductor), <code>contract</code> (contrato; se compara sensible a mayúsculas) y <code>routePlan</code> (plan de ruta, solo si el cargo tiene plan e itinerario). Se comparan sin distinguir mayúsculas salvo <code>contract</code>. Cualquier otro valor (incluidos <code>chargeAccount</code>, <code>journal</code>, <code>vehicleInspection</code>, <code>containerInspection</code>) o su ausencia produce un PDF vacío y el servicio responde 500.</td></tr></tbody></table></div><h4 class="subsection-title">Respuestas</h4><div class="table-container"><table><thead><tr><th>Código</th><th>Cuándo</th><th>Cuerpo</th></tr></thead><tbody><tr><td><span class="badge yes"><span class="badge-dot"></span>200</span></td><td>El cargo existe y el generador produjo un PDF no vacío. El cuerpo son los bytes del PDF con <code>Content-Type: application/pdf</code>.</td><td>Binario PDF</td></tr><tr><td><span class="badge no"><span class="badge-dot"></span>500</span></td><td>El cargo no existe, el <code>pdfType</code> no produce páginas (tipo no soportado, ausente o <code>routePlan</code> sin plan de ruta), o cualquier excepción durante la generación (p. ej. falta <code>companyId</code>, el manifiesto de un cargo sin vehículo, o un conductor que no existe). El servicio captura la excepción y no distingue la causa.</td><td>Sin cuerpo (<code>Content-Type: application/json</code>)</td></tr></tbody></table></div><div class="endpoint-text"><p>Además, devuelve las <a href="#respuestas-comunes">respuestas comunes</a>.</p></div><h4 class="subsection-title">Ejemplo</h4><div class="code-block"><div class="code-head"><span>bash</span><button class="copy-btn" type="button" aria-label="Copiar"><span class="material-icons-round">content_copy</span></button></div><pre><code>curl -X GET 'https://&lt;host&gt;/Teclogi/services/cargo/createPDF?cargoId=&lt;cargoId&gt;&amp;pdfType=manifest' \
+  -H 'tokenUser: &lt;token&gt;' \
+  -H 'companyId: &lt;nit&gt;' \
+  -o manifiesto.pdf</code></pre></div></article></div></section><section class="section" id="respuestas-comunes"><div class="section-header"><div class="section-icon green"><span class="material-icons-round">reply_all</span></div><h2 class="section-title">Respuestas comunes</h2></div><div class="data-section"><div class="card prose"><p>Aplican a todas las funcionalidades del tema.</p></div><div class="table-container"><table><thead><tr><th>Código</th><th>Cuándo</th><th>Cuerpo</th></tr></thead><tbody><tr><td><span class="badge pending"><span class="badge-dot"></span>401</span></td><td>El header <code>tokenUser</code> está ausente, vacío o es <code>NOT_FOUND</code>. El filtro aborta el request antes de ejecutar el servicio.</td><td><code>Debe enviar un tokenUser</code></td></tr></tbody></table></div></div></section><section class="section" id="advertencias"><div class="section-header"><div class="section-icon amber"><span class="material-icons-round">warning</span></div><h2 class="section-title">Advertencias</h2></div><div class="data-section"><div class="alert-cards wide"><div class="alert-card warn"><div class="alert-icon"><span class="material-icons-round">warning_amber</span></div><div><div class="alert-title">Errores sin distinción: todo es 500</div><div class="alert-desc">Cargo inexistente, <code>pdfType</code> no soportado o ausente, y cualquier excepción se responden igual: 500 sin cuerpo. El frontend no puede distinguir un error de datos de una falla real; para diagnosticar hay que revisar el log del servidor.</div></div></div><div class="alert-card warn"><div class="alert-icon"><span class="material-icons-round">warning_amber</span></div><div><div class="alert-title"><code>contract</code> distingue mayúsculas</div><div class="alert-desc"><code>contract</code> se compara con <code>equals</code> y el resto de tipos con <code>equalsIgnoreCase</code>: <code>Contract</code> produce un PDF vacío (500). Además hay una segunda rama <code>contract</code> en <code>ManagerPDF.createPDFCargo</code> que nunca se ejecuta.</div></div></div><div class="alert-card warn"><div class="alert-icon"><span class="material-icons-round">warning_amber</span></div><div><div class="alert-title"><code>chargeAccount</code> está en <code>PDFType</code> pero no genera nada</div><div class="alert-desc">La rama de <code>chargeAccount</code> tiene comentada la página HTML, así que siempre responde 500.</div></div></div><div class="alert-card warn"><div class="alert-icon"><span class="material-icons-round">warning_amber</span></div><div><div class="alert-title">El GET puede escribir en <code>controlPoints</code></div><div class="alert-desc">Al cargar los puntos de control del itinerario, si un documento de <code>Itinerary/{itineraryId}/controlPoints</code> no tiene <code>id</code>, <code>getItineraryControlPoints</code> lo actualiza con el ID del documento. Tenlo en cuenta si se agrega caché o se llama en modo solo lectura.</div></div></div><div class="alert-card warn"><div class="alert-icon"><span class="material-icons-round">warning_amber</span></div><div><div class="alert-title">Manifiesto sin vehículo falla</div><div class="alert-desc">La generación del manifiesto usa el peso vacío del vehículo sin validar nulo: un cargo sin <code>licensePlate</code> o con una placa que no existe en <code>Vehicle</code> responde 500 con <code>pdfType=manifest</code>.</div></div></div><div class="alert-card warn"><div class="alert-icon"><span class="material-icons-round">warning_amber</span></div><div><div class="alert-title">Itinerario inexistente en el plan</div><div class="alert-desc">Si <code>cargo.itineraryId</code> no está entre los itinerarios del plan de ruta, la búsqueda usa <code>findFirst().get()</code> y lanza excepción → 500 para cualquier <code>pdfType</code>.</div></div></div><div class="alert-card warn"><div class="alert-icon"><span class="material-icons-round">warning_amber</span></div><div><div class="alert-title">Logos e imágenes por tenant en el classpath</div><div class="alert-desc">Los logos, firma y encabezados se buscan como recursos del classpath con el NIT de la empresa en sesión (p. ej. <code>&lt;companyId&gt;-logo-with-st.png</code>, <code>&lt;companyId&gt;-signature.png</code>, <code>&lt;companyId&gt;-logos.png</code>). Si falta un recurso, el error se registra y la imagen queda rota en el PDF sin fallar el request: al dar de alta una empresa SaaS hay que agregar sus imágenes.</div></div></div><div class="alert-card warn"><div class="alert-icon"><span class="material-icons-round">warning_amber</span></div><div><div class="alert-title">Timeout del RNDC no es un tope total</div><div class="alert-desc">La llamada al RNDC usa timeout de conexión de 5000 ms y de lectura de 5000 ms por operación de lectura; no es un límite total de reloj, así que una respuesta lenta pero continua puede tardar más.</div></div></div><div class="alert-card warn"><div class="alert-icon"><span class="material-icons-round">warning_amber</span></div><div><div class="alert-title">Placa del tráiler en la remesa</div><div class="alert-desc">En las páginas de remesa, <code>trailerId</code> solo se asigna cuando <code>trailer.getId()</code> está vacío (<code>trailer != null &amp;&amp; Utils.isEmpty(trailer.getId())</code>); con un tráiler normal el campo queda vacío. Si la remesa debe mostrar la placa del tráiler, revisa esa condición.</div></div></div></div></div></section><section class="section" id="fuentes-de-datos"><div class="section-header"><div class="section-icon green"><span class="material-icons-round">storage</span></div><h2 class="section-title">Fuentes de datos</h2></div><div class="data-section"><div class="table-container"><table><thead><tr><th>Fuente</th><th>Acceso</th><th>Filtro</th><th>Uso</th></tr></thead><tbody><tr><td>Colección <code>Cargo</code> (base del tenant)</td><td>Documento por ID</td><td>ID del documento = <code>cargoId</code></td><td>Cargo base del que salen todos los datos del PDF.</td></tr><tr><td>Colección <code>Vehicle</code> (base <code>loggiapp</code>)</td><td>Documento por ID</td><td>ID del documento = <code>cargo.licensePlate</code> en mayúsculas y sin espacios</td><td>Datos del vehículo (configuración, marca, SOAT, peso vacío, propietario/administrador, tráiler, foto frontal); el DAO además lo enriquece con datos propios de la empresa, el enlace GPS de Satrack y los viajes del último mes (lecturas adicionales que el PDF no necesita).</td></tr><tr><td>Colección <code>User</code> (base <code>loggiapp</code>)</td><td>Documento por ID</td><td>ID del documento = número de documento (<code>cargo.driver</code>, <code>cargo.secondDriver</code> o el titular resuelto)</td><td>Conductor, segundo conductor y titular del manifiesto; se enriquecen con datos privados del usuario en la empresa.</td></tr><tr><td>Colección <code>Trailer</code> (base <code>loggiapp</code>)</td><td>Documento por ID</td><td>ID del documento = <code>cargo.trailerId</code> o <code>vehicle.trailerId</code>, en mayúsculas y sin espacios</td><td>Placa y peso vacío del tráiler en el manifiesto.</td></tr><tr><td>Colección <code>Company</code> (base del tenant)</td><td>Documento por ID</td><td>ID del documento = <code>cargo.idCompany</code> (empresa generadora) y, aparte, ID = <code>companyId</code> del header (empresa en sesión)</td><td>Empresa generadora: datos del dueño de la carga y su póliza si <code>policyByCompany</code>. Empresa en sesión (<code>holder</code>): NIT, nombre, logos y reglas propias de TECLOGI.</td></tr><tr><td>Subcolección <code>CompanySAAS/{companyId}/Companies</code> (base <code>loggiapp</code>)</td><td>Documento por ID</td><td>ID del documento = <code>cargo.transportCompany.id</code> o, si no hay, el <code>companyId</code> en sesión</td><td>Configuración de la transportadora: <code>insuranceInformation</code> y <code>policyByCompany</code> para la póliza; y credenciales RNDC (<code>rndcCredentials</code>) para pedir el manifiesto al RNDC.</td></tr><tr><td>Colección <code>RoutePlans</code> (base del tenant)</td><td>Documento por ID, con sus itinerarios</td><td>ID del documento = <code>cargo.routePlanId</code></td><td>Plan de ruta del que se toma el itinerario con ID <code>cargo.itineraryId</code>.</td></tr><tr><td>Subcolecciones <code>Itinerary/{itineraryId}/authorizedStops</code>, <code>controlPoints</code> y <code>criticZones</code> (base del tenant)</td><td>Lectura completa de cada subcolección</td><td>—</td><td>Paradas autorizadas, puntos de control y zonas críticas de la página del plan de ruta. En <code>controlPoints</code> escribe el campo <code>id</code> de los documentos que no lo tienen.</td></tr><tr><td>Colecciones <code>ConsignmentCargo</code> y <code>ConsignmentUrbanCargo</code> (base del tenant)</td><td>Query sobre cada colección</td><td><code>cargoId</code> = ID del cargo y <code>state</code> = <code>Created</code></td><td>Remesas del cargo para las páginas de remesa y de manifiesto.</td></tr><tr><td>Colección <code>ConsignmentCargo</code> (cargo nacional) o <code>ConsignmentUrbanCargo</code> (cargo urbano) (base del tenant)</td><td>Query sobre colección, una por cada remesa declarada en las direcciones destino</td><td><code>id</code> = ID de la remesa</td><td>Respaldo cuando la query anterior no devuelve remesas; si una remesa no se encuentra, se usa una remesa con solo su ID. Si varios documentos coinciden, se queda con el último.</td></tr><tr><td>Bucket de Storage del tenant</td><td>Lectura de objeto por ruta</td><td>Ruta = <code>vehicle.frontPicture</code> o <code>driver.profilePicture</code> (sin <code>/</code> inicial)</td><td>Fotos del vehículo y del conductor en base64 para el PDF.</td></tr><tr><td>Servicio REST del RNDC (<code>ministery.rest</code>)</td><td>POST JSON</td><td>Documento con el <code>manifestAuthorization</code> del cargo, reporte <code>1</code>, formato <code>Json</code> y salida en base64 (<code>S</code>)</td><td>PDF oficial del manifiesto que se antepone al PDF local (solo <code>manifest</code>).</td></tr></tbody></table></div></div></section><section class="section" id="configuracion"><div class="section-header"><div class="section-icon "><span class="material-icons-round">tune</span></div><h2 class="section-title">Configuración</h2></div><div class="data-section"><div class="table-container"><table><thead><tr><th>Configuración</th><th>Efecto</th></tr></thead><tbody><tr><td><code>rndc.enabled</code></td><td>Habilita pedir la primera parte del manifiesto al RNDC. Por defecto <code>true</code>; en <code>false</code> el manifiesto siempre se genera localmente.</td></tr><tr><td><code>ministery.rest</code> (<code>teclogi-ws/src/main/resources/conf/ClientWSconfig.properties</code>)</td><td>URL del servicio REST del RNDC. Si está vacía, la llamada lanza excepción y el manifiesto se genera localmente.</td></tr><tr><td><code>MinistryRestServiceImpl.CONNECT_TIMEOUT_MS</code> / <code>READ_TIMEOUT_MS</code></td><td>5000 ms cada uno; solo aplican a esta llamada al RNDC.</td></tr></tbody></table></div></div></section><section class="section" id="glosario"><div class="section-header"><div class="section-icon green"><span class="material-icons-round">menu_book</span></div><h2 class="section-title">Glosario</h2></div><div class="data-section"><div class="table-container"><table><thead><tr><th>Término</th><th>Definición</th></tr></thead><tbody><tr><td><code>holder</code> (empresa en sesión)</td><td>La empresa del header <code>companyId</code>, leída de <code>Company</code>. Define logos, anexos y si aplican las reglas propias de <code>Companies.TECLOGI</code>.</td></tr><tr><td>Empresa generadora (<code>company</code>)</td><td>La empresa dueña de la carga (<code>cargo.idCompany</code>); solo se carga si el cargo tiene vehículo.</td></tr><tr><td><code>manifestAuthorization</code></td><td>Número de autorización del manifiesto en el RNDC; es el <code>entryId</code> con el que se pide el reporte oficial.</td></tr></tbody></table></div></div></section>
+
+    </main>
+
+    <footer class="footer">
+        <p><span class="footer-brand">LoggiApp</span> &mdash; Generación de PDF de cargo &bull; v1.0.0 &bull; 2026-12-02</p>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Volver arriba">
+        <span class="material-icons-round">keyboard_arrow_up</span>
+    </button>
+
+    <script>
+        const root = document.documentElement;
+        const themeIcon = document.getElementById('themeIcon');
+        const syncThemeIcon = () => {
+            themeIcon.textContent = root.getAttribute('data-theme') === 'dark' ? 'light_mode' : 'dark_mode';
+        };
+        syncThemeIcon();
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const isDark = root.getAttribute('data-theme') === 'dark';
+            root.setAttribute('data-theme', isDark ? '' : 'dark');
+            try { localStorage.setItem('loggiapp-client-theme', isDark ? 'light' : 'dark'); } catch (e) {}
+            syncThemeIcon();
+            if (window.__docflowDiagrams) window.__docflowDiagrams();
+        });
+
+        /* Sección activa en el sidebar */
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.sidebar-nav a[href^="#"]');
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+                    });
+                }
+            });
+        }, { rootMargin: '-100px 0px -60% 0px', threshold: 0 });
+        sections.forEach(s => navObserver.observe(s));
+
+        /* Animación de entrada */
+        const animObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.setAttribute('data-visible', 'true');
+            });
+        }, { threshold: 0.05 });
+        sections.forEach(s => animObserver.observe(s));
+
+        /* Progreso, volver arriba */
+        const progressBar = document.getElementById('progressBar');
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = (docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0) + '%';
+            backToTop.classList.toggle('visible', window.scrollY > 400);
+        });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        /* Sidebar móvil */
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+        const closeSidebar = () => { sidebar.classList.remove('open'); overlay.classList.remove('visible'); };
+        document.getElementById('menuToggle').addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('visible');
+        });
+        overlay.addEventListener('click', closeSidebar);
+        sidebar.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+            if (window.innerWidth <= 900) closeSidebar();
+        }));
+
+        /* Copiar código */
+        document.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
+            const code = btn.closest('.code-block').querySelector('code').innerText;
+            const icon = btn.querySelector('.material-icons-round');
+            try {
+                await navigator.clipboard.writeText(code);
+                icon.textContent = 'check';
+                setTimeout(() => { icon.textContent = 'content_copy'; }, 1500);
+            } catch (e) {}
+        }));
+    </script>
+    
+    
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+        const nodes = [...document.querySelectorAll('pre.mermaid')];
+        nodes.forEach(n => { n.dataset.src = n.textContent; });
+
+        async function draw() {
+            const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: dark ? 'dark' : 'default',
+                themeVariables: {
+                    fontFamily: 'Inter, sans-serif',
+                    primaryColor: dark ? '#2D2640' : '#F3F0FA',
+                    primaryBorderColor: '#7B3FCA',
+                    primaryTextColor: dark ? '#E8E5F0' : '#1A1A2E',
+                    lineColor: dark ? '#9B97B0' : '#64648C'
+                }
+            });
+            nodes.forEach(n => { n.removeAttribute('data-processed'); n.textContent = n.dataset.src; });
+            await mermaid.run({ nodes, suppressErrors: true });
+        }
+
+        window.__docflowDiagrams = draw;
+        draw();
+    </script>
+    
+
+</body>
+</html>
